@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MrKaMath — Matematika va STEM platformasi</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b33;
+      --card: #192444;
+      --text: #eef3ff;
+      --muted: #9fb0d9;
+      --accent: #3b82f6;
+      --accent-2: #22c55e;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Top bar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: rgba(11,16,32,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; }
+    .menu-btn {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 1rem; cursor: pointer;
+    }
+
+    /* Side menu */
+    .drawer {
+      position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 40;
+      background: var(--panel); border-right: 1px solid var(--border);
+      padding: 20px; transform: translateX(-100%); transition: transform 0.22s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 { margin-bottom: 14px; font-size: 1rem; color: var(--muted); }
+    .drawer a {
+      display: block; padding: 11px 12px; margin-bottom: 6px; border-radius: 10px;
+      color: var(--text); text-decoration: none; background: rgba(255,255,255,0.03);
+    }
+    .drawer a:hover { background: rgba(59,130,246,0.2); }
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 30; display: none;
+    }
+    .backdrop.show { display: block; }
+
+    /* Layout */
+    main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    p { color: var(--muted); line-height: 1.5; }
+
+    /* Timer */
+    .tabs { display: flex; gap: 8px; margin: 14px 0; }
+    .tab {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); }
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+    .box { background: var(--panel); border-radius: 14px; padding: 14px 8px; text-align: center; }
+    .num { font-size: 1.7rem; font-weight: 800; }
+    .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    /* Pricing */
+    .price { font-size: 2rem; font-weight: 800; color: var(--accent-2); margin: 10px 0; }
+    .list { list-style: none; display: grid; gap: 8px; margin: 12px 0 18px; color: var(--text); }
+    .btn {
+      display: inline-block; width: 100%; text-align: center; padding: 13px 16px;
+      border-radius: 12px; background: var(--accent); color: #fff; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">MrKaMath</div>
+    <button class="menu-btn" id="openMenu">☰ Menyu</button>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+  <nav class="drawer" id="drawer">
+    <h3>Bo‘limlar</h3>
+    <a href="#timer-section" onclick="closeDrawer()">⏱ DTM / Milliy taymer</a>
+    <a href="#pricing-section" onclick="closeDrawer()">⭐ Pro tarif</a>
+    <a href="#about-section" onclick="closeDrawer()">📘 Platforma haqida</a>
+  </nav>
+
+  <main>
+    <section class="card" id="about-section">
+      <h1>Matematika va STEM interaktiv platforma</h1>
+      <p>Milliy sertifikat va DTM imtihonlariga tayyorgarlik, testlar va vaqt nazorati bitta sahifada.</p>
+    </section>
+
+    <section class="card" id="timer-section">
+      <h2>Imtihon taymeri</h2>
+      <div class="tabs">
+        <button class="tab active" id="btnDtm" onclick="setMode('dtm')">DTM Taymer</button>
+        <button class="tab" id="btnMilliy" onclick="setMode('milliy')">Milliy sertifikat</button>
+      </div>
+      <div class="timer-grid">
+        <div class="box"><div class="num" id="days">00</div><div class="lbl">Kun</div></div>
+        <div class="box"><div class="num" id="hours">00</div><div class="lbl">Soat</div></div>
+        <div class="box"><div class="num" id="minutes">00</div><div class="lbl">Daqiqa</div></div>
+        <div class="box"><div class="num" id="seconds">00</div><div class="lbl">Soniya</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="pricing-section">
+      <h2>MrKaMath Pro</h2>
+      <div class="price">39 990 so'm / oy</div>
+      <ul class="list">
+        <li>✓ Cheklovsiz mavzulashtirilgan testlar</li>
+        <li>✓ Yechimlar va tahlil bazasi</li>
+        <li>✓ Shaxsiy natijalar tarixi</li>
+      </ul>
+      <button class="btn" onclick="alert('Pro obuna so‘rovi qabul qilindi!')">Pro ulash</button>
+    </section>
+  </main>
+
+  <script>
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    document.getElementById('openMenu').onclick = () => {
+      drawer.classList.add('open');
+      backdrop.classList.add('show');
+    };
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('show');
+    }
+    backdrop.onclick = closeDrawer;
+
+    // Sanani o'zingizga moslab o'zgartirishingiz mumkin
+    const targets = {
+      dtm: new Date(new Date().getFullYear() + 1, 6, 15, 9, 0, 0).getTime(),
+      milliy: new Date(new Date().getFullYear() + 1, 4, 10, 9, 0, 0).getTime()
+    };
+    let mode = 'dtm';
+
+    function setMode(next) {
+      mode = next;
+      document.getElementById('btnDtm').classList.toggle('active', mode === 'dtm');
+      document.getElementById('btnMilliy').classList.toggle('active', mode === 'milliy');
+      tick();
+    }
+
+    function tick() {
+      const diff = Math.max(0, targets[mode] - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
