@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mrkamath.uz — STEM & Matematika</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --purple: #6d28d9;
+      --purple-soft: #f3f0ff;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+    }
+    .backdrop.open { display: block; }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      max-width: 88vw;
+      height: 100vh;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      z-index: 50;
+      transition: left 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .side-drawer.open { left: 0; }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .nav-group-title {
+      margin: 12px 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #1f2937;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .nav-item:hover { background: #f1f5f9; }
+
+    .nav-icon { width: 20px; text-align: center; color: #475569; flex-shrink: 0; }
+
+    .pro-card {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--purple-soft);
+    }
+    .pro-title { font-size: 18px; font-weight: 800; line-height: 1.25; margin-top: 8px; }
+    .pro-desc { font-size: 13px; color: #475563; margin: 10px 0 14px; }
+    .pro-price { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+    .pro-price span { font-weight: 400; color: var(--muted); }
+    .pro-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .drawer-footer {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 4px 12px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; }
+    .hero p { margin: 0 auto 18px; max-width: 560px; color: #475569; line-height: 1.55; }
+
+    .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-secondary { background: #fff; color: var(--text); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 18px; color: var(--primary-dark); }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    h2 { margin: 0 0 8px; text-align: center; font-size: 22px; }
+    .section-sub { text-align: center; color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+
+    .pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+    .quiz-mode-switch { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-timer {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-timer.is-warning { background: var(--danger-bg); color: var(--danger-text); }
+
+    .question-box { font-size: 17px; font-weight: 700; margin-bottom: 14px; line-height: 1.45; }
+
+    .options { display: grid; gap: 10px; }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .option-btn:hover { background: #f8fafc; }
+    .option-btn.correct { background: #dcfce7; border-color: #16a34a; }
+    .option-btn.wrong { background: #fee2e2; border-color: #dc2626; }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .channel-list { display: grid; gap: 10px; }
+    .channel-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .channel-link:hover { border-color: var(--primary); background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-logo">∑</span>
+      <span>
+        <span class="brand-title">mrkamath.uz</span><br />
+        <span class="brand-sub">STEM &amp; Matematika</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuOpen" aria-label="Menyuni ochish">☰</button>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="side-drawer" id="drawer" aria-label="Sayt menyusi">
+    <div class="drawer-top">
+      <strong>Menyu</strong>
+      <button class="menu-btn" id="menuClose" aria-label="Menyuni yopish">✕</button>
+    </div>
+
+    <div class="nav-group-title">KANALLAR VA BOTLAR</div>
+    <a class="nav-item" href="https://t.me/matematika_kitoblari_bazasi" target="_blank" rel="noopener">
+      <span class="nav-icon">∑</span>
+      <span>Matematika kitoblari bazasi</span>
+    </a>
+    <a class="nav-item" href="https://t.me/milliy_sertifikat_Kamronbek" target="_blank" rel="noopener">
+      <span class="nav-icon">✓</span>
+      <span>Milliy sertifikat — Matematika</span>
+    </a>
+    <a class="nav-item" href="https://t.me/UzbMatematikaTalimBot" target="_blank" rel="noopener">
+      <span class="nav-icon">🤖</span>
+      <span>Matematika darslari boti</span>
+    </a>
+    <a class="nav-item" href="https://t.me/UzbFizikaTalimBot" target="_blank" rel="noopener">
+      <span class="nav-icon">⚛</span>
+      <span>Fizika darslari boti</span>
+    </a>
+    <a class="nav-item" href="https://t.me/+02_iXFUaRrtmYmMy" target="_blank" rel="noopener">
+      <span class="nav-icon">📘</span>
+      <span>Fizika kitoblari bazasi</span>
+    </a>
+
+    <div class="nav-group-title">BO‘LIMLAR</div>
+    <a class="nav-item" href="#quiz-section" onclick="closeDrawer()"><span class="nav-icon">📝</span><span>Testlar bazasi</span></a>
+    <a class="nav-item" href="#channels-section" onclick="closeDrawer()"><span class="nav-icon">📢</span><span>Rasmiy kanallar</span></a>
+
+    <div class="pro-card" id="pro">
+      <div>👑</div>
+      <div class="pro-title">Ko'proq imkoniyat.<br />Kattaroq natijalar.</div>
+      <p class="pro-desc">Barcha Pro kurs va testlar — bitta obunada.</p>
+      <div class="pro-price">39 990 so'm <span>/ oy</span></div>
+      <a class="pro-btn" href="https://t.me/UzbMatematikaTalimBot" target="_blank" rel="noopener">Pro bilan o'sing</a>
+    </div>
+
+    <div class="drawer-footer">Kichik qadamlar. Katta kelajak.</div>
+  </aside>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">● 100% bepul va mustaqil STEM ta'lim platformasi</div>
+      <h1>Matematika va Fizikani tizimli va oson o'rganing</h1>
+      <p><strong>mrkamath.uz</strong> — abituriyentlar, o'quvchilar va ustozlar uchun saralangan testlar bazasi, mantiqiy masalalar hamda rasmiy Telegram manbalar.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quiz-section">Testlarni boshlash →</a>
+        <a class="btn btn-secondary" href="#channels-section">Kanallar va botlar</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong>24/7</strong><span>Uzluksiz ishlaydi</span></div>
+      <div class="stat"><strong>3 fan</strong><span>Matematika, Fizika, Mantiq</span></div>
+      <div class="stat"><strong>Bepul</strong><span>Obunalarsiz foydalanish</span></div>
+    </div>
+
+    <section class="card" id="quiz-section">
+      <div class="section-kicker">BILIMINGIZNI SINANG</div>
+      <h2>Savollar va Testlar bazasi</h2>
+      <p class="section-sub">Fanni va rejimni tanlang: DTM (2 daqiqa/savol) yoki Milliy (3 daqiqa/savol).</p>
+
+      <div class="pills">
+        <button class="pill active" data-subject="matematika">Matematika</button>
+        <button class="pill" data-subject="fizika">Fizika</button>
+        <button class="pill" data-subject="mantiq">Mantiq</button>
+      </div>
+
+      <div class="quiz-mode-switch">
+        <button type="button" class="mode-btn is-active" data-mode="dtm">DTM (2 min / savol)</button>
+        <button type="button" class="mode-btn" data-mode="milliy">Milliy (3 min / savol)</button>
+      </div>
+
+      <div class="quiz-header">
+        <span id="quiz-subject">MATEMATIKA</span>
+        <span id="quiz-progress">Savol 1 / 3</span>
+        <span id="quiz-score">To'g'ri javoblar: 0</span>
+        <span id="quiz-timer" class="quiz-timer">⏱ 06:00</span>
+      </div>
+
+      <div class="question-box" id="question-text"></div>
+      <div class="options" id="options-box"></div>
+
+      <div class="quiz-footer">
+        <button class="btn btn-secondary" id="restart-btn" type="button">Qayta boshlash</button>
+        <button class="btn btn-primary" id="next-btn" type="button" disabled>Keyingi savol →</button>
+      </div>
+    </section>
+
+    <section class="card" id="channels-section">
+      <div class="section-kicker">TELEGRAM RESURSLAR</div>
+      <h2>Kanallar va botlar</h2>
+      <div class="channel-list">
+        <a class="channel-link" href="https://t.me/matematika_kitoblari_bazasi" target="_blank" rel="noopener">
+          <span>Matematika kitoblari bazasi</span><span>↗</span>
+        </a>
+        <a class="channel-link" href="https://t.me/milliy_sertifikat_Kamronbek" target="_blank" rel="noopener">
+          <span>Milliy sertifikat — Matematika</span><span>↗</span>
+        </a>
+        <a class="channel-link" href="https://t.me/UzbMatematikaTalimBot" target="_blank" rel="noopener">
+          <span>Matematika darslari boti</span><span>↗</span>
+        </a>
+        <a class="channel-link" href="https://t.me/UzbFizikaTalimBot" target="_blank" rel="noopener">
+          <span>Fizika darslari boti</span><span>↗</span>
+        </a>
+        <a class="channel-link" href="https://t.me/+02_iXFUaRrtmYmMy" target="_blank" rel="noopener">
+          <span>Fizika kitoblari bazasi</span><span>↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = {
+      matematika: [
+        { q: "2x + 6 = 18 tenglamaning ildizini toping.", opts: ["4", "6", "9", "12"], ans: 1 },
+        { q: "15 ning 20% i nechaga teng?", opts: ["2", "3", "4", "5"], ans: 1 },
+        { q: "Kvadratning tomoni 5 sm bo‘lsa, yuzi nechaga teng?", opts: ["10 sm²", "20 sm²", "25 sm²", "30 sm²"], ans: 2 }
+      ],
+      fizika: [
+        { q: "Xalqaro birliklar tizimida (SI) kuchning o‘lchov birligi nima?", opts: ["Joul (J)", "Vatt (W)", "Nyuton (N)", "Paskal (Pa)"], ans: 2 },
+        { q: "Tezlik formulasi qaysi?", opts: ["v = s / t", "v = m · a", "v = F · s", "v = t / s"], ans: 0 },
+        { q: "Elektr qarshiligi qaysi harf bilan belgilanadi?", opts: ["I", "U", "R", "P"], ans: 2 },
+        { q: "Yorug‘lik vakuumda taxminan qanday tezlikda tarqaladi?", opts: ["3·10⁶ m/s", "3·10⁸ m/s", "340 m/s", "1500 m/s"], ans: 1 }
+      ],
+      mantiq: [
+        { q: "Ketma-ketlikni davom ettiring: 2, 6, 12, 20, 30, ?", opts: ["38", "40", "42", "44"], ans: 2 },
+        { q: "Agar 5 ta mashina 5 daqiqada 5 ta detal chiqarsa, 100 ta mashina 100 ta detalni necha daqiqada chiqaradi?", opts: ["1", "5", "20", "100"], ans: 1 },
+        { q: "Qaysi biri ortiqcha?", opts: ["Uchburchak", "Kvadrat", "Aylana", "Kub"], ans: 3 }
+      ]
+    };
+
+    const SECONDS_PER_QUESTION = { dtm: 120, milliy: 180 };
+
+    let currentSubject = "matematika";
+    let currentMode = "dtm";
+    let index = 0;
+    let score = 0;
+    let answered = false;
+    let finished = false;
+    let remainingSeconds = 0;
+    let timerId = null;
+
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+    document.getElementById("menuOpen").onclick = () => { drawer.classList.add("open"); backdrop.classList.add("open"); };
+    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+    document.getElementById("menuClose").onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer(questionCount) {
+      clearInterval(timerId);
+      remainingSeconds = questionCount * SECONDS_PER_QUESTION[currentMode];
+      const timerEl = document.getElementById("quiz-timer");
+      timerEl.classList.remove("is-warning");
+      timerEl.textContent = `⏱ ${formatTime(remainingSeconds)}`;
+
+      timerId = setInterval(() => {
+        remainingSeconds -= 1;
+        if (remainingSeconds <= 30) timerEl.classList.add("is-warning");
+        if (remainingSeconds <= 0) {
+          clearInterval(timerId);
+          timerEl.textContent = "⏱ 00:00";
+          finishQuiz("Vaqt tugadi!");
+          return;
+        }
+        timerEl.textContent = `⏱ ${formatTime(remainingSeconds)}`;
+      }, 1000);
+    }
+
+    function finishQuiz(label) {
+      clearInterval(timerId);
+      finished = true;
+      const list = QUESTIONS[currentSubject];
+      document.getElementById("question-text").textContent =
+        `${label} Natijangiz: ${score} / ${list.length} (${currentMode.toUpperCase()})`;
+      document.getElementById("options-box").innerHTML = "";
+      document.getElementById("next-btn").disabled = true;
+    }
+
+    function renderQuestion() {
+      const list = QUESTIONS[currentSubject];
+      const item = list[index];
+      answered = false;
+      finished = false;
+
+      document.getElementById("quiz-subject").textContent = currentSubject.toUpperCase();
+      document.getElementById("quiz-progress").textContent = `Savol ${index + 1} / ${list.length}`;
+      document.getElementById("quiz-score").textContent = `To'g'ri javoblar: ${score}`;
+      document.getElementById("question-text").textContent = item.q;
+      document.getElementById("next-btn").disabled = true;
+
+      const box = document.getElementById("options-box");
+      box.innerHTML = "";
+      const keys = ["A", "B", "C", "D"];
+
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => {
+          if (answered || finished) return;
+          answered = true;
+          const all = box.querySelectorAll(".option-btn");
+          all[item.ans].classList.add("correct");
+          if (i === item.ans) score += 1;
+          else btn.classList.add("wrong");
+          document.getElementById("quiz-score").textContent = `To'g'ri javoblar: ${score}`;
+          document.getElementById("next-btn").disabled = false;
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function resetQuiz() {
+      index = 0;
+      score = 0;
+      startTimer(QUESTIONS[currentSubject].length);
+      renderQuestion();
+    }
+
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.onclick = () => {
+        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentSubject = pill.dataset.subject;
+        resetQuiz();
+      };
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        currentMode = btn.dataset.mode;
+        resetQuiz();
+      };
+    });
+
+    document.getElementById("next-btn").onclick = () => {
+      const list = QUESTIONS[currentSubject];
+      if (index + 1 < list.length) {
+        index += 1;
+        renderQuestion();
+      } else {
+        finishQuiz("Test yakunlandi!");
+      }
+    };
+
+    document.getElementById("restart-btn").onclick = resetQuiz;
+
+    resetQuiz();
+  </script>
+</body>
+</html>
